@@ -1,10 +1,23 @@
 :root {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: #f8fafc;
+  --bg: #0b1120;
+  --card: #131c31;
+  --card-2: #1b2742;
+  --text: #f1f5f9;
   --muted: #94a3b8;
-  --btn: #2563eb;
-  --secondary: #334155;
+  --border: rgba(148, 163, 184, 0.16);
+  --accent: #3b82f6;
+  --water: #0ea5e9;
+  --steps: #22c55e;
+  --sleep: #a855f7;
+}
+
+body.light {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --card-2: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: rgba(15, 23, 42, 0.12);
 }
 
 * {
@@ -13,55 +26,242 @@
 
 body {
   margin: 0;
-  padding: 16px;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
+  padding: 14px;
 }
 
-.card {
-  max-width: 420px;
+.app {
+  max-width: 460px;
   margin: 0 auto;
-  background: var(--card);
-  border-radius: 16px;
-  padding: 18px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
 }
 
 h1 {
-  margin: 0 0 4px;
-  font-size: 20px;
+  margin: 0;
+  font-size: 22px;
+}
+
+h2, h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
 }
 
 .muted {
-  margin: 0 0 16px;
+  margin: 2px 0 0;
   color: var(--muted);
   font-size: 13px;
 }
 
-.row {
+.chip, .tab, button {
+  border: 0;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.chip {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--card);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.tab {
+  background: transparent;
+  color: var(--muted);
+  padding: 9px;
+  font-size: 13px;
+}
+
+.tab.active {
+  background: var(--card-2);
+  color: var(--text);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metric-card, .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 15px;
+}
+
+.metric-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 14px;
-  margin-bottom: 8px;
+  font-size: 14px;
 }
 
-.actions {
-  display: flex;
+.pct {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.value {
+  margin: 6px 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--card-2);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.bar-fill.water { background: var(--water); }
+.bar-fill.steps { background: var(--steps); }
+.bar-fill.sleep { background: var(--sleep); }
+
+.actions, .footer-actions, .modal-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
+.footer-actions {
+  grid-template-columns: 1.4fr 0.8fr;
+  margin-top: 14px;
+}
+
 button {
-  flex: 1;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--btn);
+  padding: 10px;
+  font-size: 13px;
+  background: var(--accent);
   color: #fff;
-  font-size: 14px;
-  cursor: pointer;
+}
+
+button.ghost {
+  background: var(--card-2);
+  color: var(--text);
 }
 
 button.secondary {
-  background: var(--secondary);
+  background: var(--card-2);
+  color: var(--text);
+}
+
+.status {
+  min-height: 18px;
+  margin: 8px 2px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.week-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.week-row {
+  background: var(--card-2);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.goals-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goals-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-actions {
+  grid-template-columns: 1fr 1fr;
 }

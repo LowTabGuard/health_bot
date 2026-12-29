@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Трекер здоровья</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="card">
+    <h1>Здоровье за сегодня</h1>
+    <p id="dateLabel" class="muted"></p>
+
+    <div class="row">
+      <span>Вода</span>
+      <strong id="waterVal">0 / 2000 мл</strong>
+    </div>
+    <div class="actions">
+      <button type="button" data-metric="water" data-add="250">+250 мл</button>
+      <button type="button" data-metric="water" data-add="500">+500 мл</button>
+    </div>
+
+    <div class="row">
+      <span>Шаги</span>
+      <strong id="stepsVal">0 / 8000</strong>
+    </div>
+    <div class="actions">
+      <button type="button" data-metric="steps" data-add="1000">+1000</button>
+      <button type="button" data-metric="steps" data-add="3000">+3000</button>
+    </div>
+
+    <div class="row">
+      <span>Сон</span>
+      <strong id="sleepVal">0 / 8 ч</strong>
+    </div>
+    <div class="actions">
+      <button type="button" data-metric="sleep" data-add="1">+1 ч</button>
+      <button type="button" id="undoBtn" type="button" class="secondary">Отменить</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
